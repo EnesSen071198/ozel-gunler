@@ -130,7 +130,7 @@ details summary{cursor:pointer;font-weight:600}
 .symc span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 @media(max-width:1080px){.main{grid-template-columns:minmax(0,260px) minmax(0,1fr)}.main .side{grid-column:1/-1}.list{max-height:none}}
 @media(max-width:760px){.main,.lower{grid-template-columns:minmax(0,1fr)}.leafcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.leafcol .remind{margin-top:0}}
-@media(max-width:520px){.leafcol{grid-template-columns:minmax(0,1fr)}.cell{padding:3px;border-radius:8px;min-height:40px}.cell .n{font-size:13px}.dots i{width:5px;height:5px}.form{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr);justify-items:center}.panel{padding:14px}}
+@media(max-width:520px){.calhead .disp{font-size:18px;white-space:nowrap}.jrow{grid-template-columns:minmax(0,1fr);gap:4px}.leafcol{grid-template-columns:minmax(0,1fr)}.cell{padding:3px;border-radius:8px;min-height:40px}.cell .n{font-size:13px}.dots i{width:5px;height:5px}.form{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr);justify-items:center}.panel{padding:14px}}
 @media(prefers-reduced-motion:no-preference){.leaf{animation:drop .5s ease-out}@keyframes drop{from{transform:translateY(-10px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}}
 </style>
 </head><body>
@@ -506,7 +506,7 @@ $('g-list').onclick=ev=>{const b=ev.target.closest('[data-gdel]');if(!b)return;c
 /* ---------- journal ---------- */
 const FLOW=['Yok','Az','Orta','Yoğun'],PAIN=['Yok','Hafif','Orta','Şiddetli'],MOOD=['😣','😔','😐','🙂','😊'],MOODT=['Çok kötü','Kötü','Normal','İyi','Çok iyi'];
 const SYM={kramp:'Kramp',bas:'Baş ağrısı',bel:'Bel ağrısı',siskinlik:'Şişkinlik',yorgunluk:'Yorgunluk',gogus:'Göğüs hassasiyeti',sivilce:'Sivilce',bulanti:'Bulantı',istah:'İştah artışı',uykusuzluk:'Uykusuzluk'};
-let J={flow:null,pain:null,mood:null,sym:[]},jMon=(()=>{const k=Object.keys(S.logs).filter(k=>k<=key(TODAY)).sort().pop();const d=k?parse(k):TODAY;return mk(d.getFullYear(),d.getMonth(),1)})();
+let J={flow:null,pain:null,mood:null,sym:[]},jMon=(()=>{const k=S.cycles.map(c=>c.start).filter(k=>k<=key(TODAY)).sort().pop()||Object.keys(S.logs).filter(k=>k<=key(TODAY)).sort().pop();const d=k?parse(k):TODAY;return mk(d.getFullYear(),d.getMonth(),1)})();
 $('j-date').value=key(TODAY);
 function loadJ(){const l=S.logs[$('j-date').value];J=l?{flow:l.flow,pain:l.pain,mood:l.mood,sym:[...(l.sym||[])]}:{flow:null,pain:null,mood:null,sym:[]};$('j-note').value=l&&l.note||'';$('j-del').hidden=!l;drawJ()}
 function drawJ(){
