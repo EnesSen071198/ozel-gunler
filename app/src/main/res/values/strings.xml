@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Özel Günler</string>
-    <string name="widget_name">Özel Günler – yaklaşanlar</string>
+    <string name="app_name">Dayly</string>
+    <string name="widget_name">Dayly – yaklaşanlar</string>
 </resources>

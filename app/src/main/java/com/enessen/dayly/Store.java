@@ -1,4 +1,4 @@
-package com.ozelgunler.app;
+package com.enessen.dayly;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -11,7 +11,7 @@ import java.util.TimeZone;
 
 /** Uygulamanın web tarafından gelen yaklaşan günler listesini tutar. */
 final class Store {
-    static final String PREFS = "ozelgunler";
+    static final String PREFS = "dayly";
     static final String[] AY = {"Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"};
     static final String[] GUN = {"Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"};
 

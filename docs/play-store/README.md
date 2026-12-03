@@ -9,8 +9,8 @@ Bu klasörde Play Console'a girmen gereken her şey var:
 | `gorseller/` | 512 ikon, 1024×500 öne çıkan grafik, 7 telefon ekran görüntüsü |
 | `../gizlilik.html` | Gizlilik politikası (Play'e bunun herkese açık linkini vereceksin) |
 
-**Yüklenecek paket:** `releases/OzelGunler-1.1.aab` (imzalı, sürüm kodu 2, hedef API 36)
-**Paket adı:** `com.enessen.ozelgunler` (Play'de yayımlandıktan sonra **asla değiştirilemez**)
+**Yüklenecek paket:** `releases/Dayly-1.1.aab` (imzalı, sürüm kodu 2, hedef API 36)
+**Paket adı:** `com.enessen.dayly` (Play'de yayımlandıktan sonra **asla değiştirilemez**)
 
 ---
 
@@ -32,7 +32,7 @@ Bu klasörde Play Console'a girmen gereken her şey var:
 ## 2. Uygulamayı oluştur
 
 **Tüm uygulamalar → Uygulama oluştur**
-- Uygulama adı: `Özel Günler: Hatırlatıcı`
+- Uygulama adı: `Dayly: Özel Gün Hatırlatıcı`
 - Varsayılan dil: Türkçe – tr-TR
 - Uygulama / oyun: **Uygulama**
 - Ücretsiz / ücretli: **Ücretsiz** (sonradan ücretliye çevrilemez)
@@ -55,7 +55,7 @@ Kasım 2023'ten sonra açılan kişisel hesaplar, uygulamayı herkese yayımlama
 2. **Test kullanıcıları:** e-posta listesi oluştur, en az 12–15 Gmail adresi ekle (fazlası iyi: biri çıkarsa 12'nin altına düşme).
 3. **Yeni sürüm oluştur:**
    - İlk seferde **Play Uygulama İmzalama** sorulur → *Google tarafından oluşturulan anahtarı kullan* (varsayılan) → devam.
-   - `OzelGunler-1.1.aab` dosyasını yükle.
+   - `Dayly-1.1.aab` dosyasını yükle.
    - Sürüm adı: `1.1`, sürüm notu: “İlk sürüm”.
 4. **İncelemeye gönder.** Onaylanınca “katılım bağlantısı”nı test kullanıcılarına gönder.
 5. Her test kullanıcısı bağlantıdan **teste katılmalı** ve uygulamayı Play'den kurmalı. 14 gün boyunca katılımda kalmalılar; ara ara açıp kullanmaları ve geri bildirim vermeleri başvuruyu güçlendirir.
@@ -78,4 +78,4 @@ Kasım 2023'ten sonra açılan kişisel hesaplar, uygulamayı herkese yayımlama
 - Gizlilik politikası linki açılmıyorsa form reddedilir: önce Pages'ın açıldığını tarayıcıda kontrol et.
 - Veri güvenliği formunda “veri toplamıyor” dedikten sonra uygulamaya analiz/reklam SDK'sı eklenirse form da güncellenmeli.
 - Test kullanıcıları sadece e-postası listede olan değil, **bağlantıdan katılan** kişiler sayılır.
-- Paket adı (`com.enessen.ozelgunler`) ve ücretsiz seçimi sonradan değiştirilemez.
+- Paket adı (`com.enessen.dayly`) ve ücretsiz seçimi sonradan değiştirilemez.

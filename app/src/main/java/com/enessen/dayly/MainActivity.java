@@ -1,4 +1,4 @@
-package com.ozelgunler.app;
+package com.enessen.dayly;
 
 import android.app.Activity;
 import android.content.ClipData;
@@ -129,7 +129,7 @@ public class MainActivity extends Activity {
         public boolean copy(String text) {
             ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm == null) return false;
-            cm.setPrimaryClip(ClipData.newPlainText("Özel Günler yedeği", text));
+            cm.setPrimaryClip(ClipData.newPlainText("Dayly yedeği", text));
             return true;
         }
 

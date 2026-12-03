@@ -1,10 +1,10 @@
-# Mağaza girişi metinleri (Türkçe)
+# Mağaza girişi metinleri
 
 Play Console → **Büyüme → Mağaza varlığı → Ana mağaza girişi**
 
 ## Uygulama adı (en fazla 30 karakter)
 ```
-Özel Günler: Hatırlatıcı
+Dayly: Özel Gün Hatırlatıcı
 ```
 
 ## Kısa açıklama (en fazla 80 karakter)
@@ -14,7 +14,7 @@ Doğum günü, bayram, regl ve hediyeleri tek takvimde takip et. Veri telefonda.
 
 ## Tam açıklama (en fazla 4000 karakter)
 ```
-Özel Günler; doğum günlerini, yıldönümlerini, regl döngünü, dini bayramları, kandilleri ve resmi tatilleri tek bir takvimde toplar. Hiçbir hesap açman gerekmez, hiçbir veri telefonundan dışarı çıkmaz.
+Dayly; doğum günlerini, yıldönümlerini, regl döngünü, dini bayramları, kandilleri ve resmi tatilleri tek bir takvimde toplar. Hiçbir hesap açman gerekmez, hiçbir veri telefonundan dışarı çıkmaz.
 
 TÜM ÖZEL GÜNLER TEK YERDE
 • Doğum günleri ve yıldönümleri her yıl otomatik tekrar eder, yaşı ve kaçıncı yıl olduğunu kendisi hesaplar
@@ -66,3 +66,50 @@ Ekran görüntülerindeki kişiler ve kayıtlar örnek verilerdir.
 - **Etiketler:** Takvim, Hatırlatıcı, Kadın sağlığı (Console'daki listeden en yakınları)
 - **E-posta:** Play Console'da herkese açık görünecek bir iletişim e-postası girmen zorunlu. Kişisel adresini kullanmak istemezsen bu uygulama için ayrı bir Gmail aç.
 - **Web sitesi (isteğe bağlı):** https://enessen071198.github.io/ozel-gunler/
+
+---
+
+## İngilizce mağaza girişi (en-US) – uygulama İngilizce desteği alınca ekle
+Şu an uygulamanın arayüzü Türkçe. İngilizce girişi şimdi eklersen İngilizce bilen kullanıcılar Türkçe bir uygulamayla karşılaşır ve kötü puan verebilir. Arayüz çevirisi eklenince **Mağaza girişi → Çeviri ekle → English (United States)** ile gir.
+
+**App name (30)**
+```
+Dayly: Birthdays & Cycle
+```
+**Short description (80)**
+```
+Birthdays, holidays, your cycle and gifts in one calendar. Data stays on device.
+```
+**Full description**
+```
+Dayly brings birthdays, anniversaries, your period cycle, religious holidays and public holidays together in one calendar. No account, and nothing ever leaves your phone.
+
+ALL YOUR SPECIAL DAYS IN ONE PLACE
+• Birthdays and anniversaries repeat every year, with age and year count calculated for you
+• Monthly reminders such as rent or bills
+• Ramadan and Eid al-Adha with their eves, holy nights and public holidays (Turkey)
+• A tear-off calendar page shows how many days are left until the next special day
+
+REMINDERS AND WIDGET
+• A daily notification at the time you choose: days before, the day before, and on the day
+• Home screen widget with the next special day and the three after it
+
+PERIOD CYCLE AND JOURNAL
+• Next period and fertile window predicted from your recent cycles
+• Daily log: flow, pain, mood and symptoms, with a monthly chart
+• Period predictions stay off the home screen widget unless you turn them on
+
+GIFTS AND BUDGET
+• Record who you bought what for and how much you spent
+• Yearly and per-person totals, plus gift ideas for next year
+
+ONE-TAP GREETINGS
+• Editable message templates for birthdays, anniversaries and holidays
+• “Send on WhatsApp” opens the message ready to go
+
+PRIVACY FIRST
+• No internet permission, no ads, no analytics, no tracking
+• All data is stored only on your phone; make your own backup whenever you like
+
+Cycle predictions are based on averages and are not medical advice or a method of contraception.
+```

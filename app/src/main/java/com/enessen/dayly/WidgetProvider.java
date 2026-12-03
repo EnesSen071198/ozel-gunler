@@ -1,4 +1,4 @@
-package com.ozelgunler.app;
+package com.enessen.dayly;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;

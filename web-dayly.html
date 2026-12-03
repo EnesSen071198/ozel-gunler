@@ -1,4 +1,4 @@
-<title>Özel Günler</title>
+<title>Dayly</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 @font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -134,7 +134,7 @@ details summary{cursor:pointer;font-weight:600}
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1>Özel Günler</h1><p id="todayTxt">Doğum günleri, yıldönümleri, döngü, bayramlar ve tatiller tek takvimde.</p></div>
+    <div><h1>Dayly</h1><p id="todayTxt">Doğum günleri, yıldönümleri, döngü, bayramlar ve tatiller tek takvimde.</p></div>
     <div class="privacy">🔒 Tüm veriler yalnızca bu cihazda, tarayıcının hafızasında tutulur.</div>
   </div>
   <div id="sampleBar" class="sample" hidden><span>Örnek kayıtlar gösteriliyor (Ayşe, Mehmet, örnek döngü, günlük ve hediyeler). Kendi verini girmeden önce temizleyebilirsin.</span><button class="btn sm" id="clearSample">Örnekleri temizle</button></div>
@@ -273,7 +273,7 @@ const fmtK=d=>d.getDate()+' '+AY[d.getMonth()].slice(0,3);
 const uid=()=>Math.random().toString(36).slice(2,10);
 
 /* ---------- storage ---------- */
-const LS='ozelgunler.v1';
+const LS='dayly.v1';const LS_OLD='ozelgunler.v1';
 function sample(){
   const y=TODAY.getFullYear();
   const ev=[
@@ -286,7 +286,7 @@ function sample(){
   return {logs:lg,events:ev,cycles:cyc,show:{dini:1,resmi:1,kandil:1,ozel:1,regl:1,fert:1},hide:{}};
 }
 let S;
-try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}
+try{S=JSON.parse(localStorage.getItem(LS)||localStorage.getItem(LS_OLD))}catch(e){S=null}
 if(!S||!S.events)S=sample();
 S.show=Object.assign({dini:1,resmi:1,kandil:1,ozel:1,regl:1,fert:1,wregl:0},S.show||{});S.hide=S.hide||{};S.logs=S.logs||{};
 const TPL0={dogum:'İyi ki doğdun {isim}! 🎂 Yeni yaşın sağlık, mutluluk ve huzur getirsin.',yil:'Nice mutlu yıllara {isim}! {yil}. yılımız kutlu olsun ❤️',ramazan:'Ramazan Bayramın mübarek olsun {isim}. Sevdiklerinle sağlıklı ve huzurlu bir bayram geçirmeni dilerim.',kurban:'Kurban Bayramın mübarek olsun {isim}. Sevdiklerinle güzel bir bayram geçirmen dileğiyle.',kandil:'{gun} mübarek olsun {isim}. Dualarımız kabul olsun.',yilbasi:'Mutlu yıllar {isim}! Yeni yıl sana sağlık ve mutluluk getirsin 🎉',genel:'{gun} kutlu olsun {isim}!'};
@@ -555,7 +555,7 @@ function renderTpl(){if(tplDone)return;tplDone=true;$('tpl').innerHTML=Object.ke
 loadJ();
 
 /* ---------- backup ---------- */
-const dump=()=>JSON.stringify({app:'ozelgunler',v:1,at:key(TODAY),events:S.events,cycles:S.cycles,show:S.show,logs:S.logs,tpl:S.tpl});
+const dump=()=>JSON.stringify({app:'dayly',v:1,at:key(TODAY),events:S.events,cycles:S.cycles,show:S.show,logs:S.logs,tpl:S.tpl});
 $('b-copy').onclick=async()=>{const t=dump();$('b-text').value=t;if(window.AndroidBridge){AndroidBridge.copy(t);toast('Yedek panoya kopyalandı. Bir nota yapıştırıp sakla.');return}try{await navigator.clipboard.writeText(t);toast('Yedek panoya kopyalandı')}catch(e){$('b-text').select();toast('Metni seçip kendin kopyala')}};
 function load(t){try{const o=JSON.parse(t);if(!Array.isArray(o.events)||!Array.isArray(o.cycles))throw 0;const old=JSON.stringify(S);S.events=o.events.filter(e=>e&&e.title&&/^\d{4}-\d\d-\d\d$/.test(e.date));S.cycles=o.cycles.filter(c=>c&&/^\d{4}-\d\d-\d\d$/.test(c.start));S.show=Object.assign(S.show,o.show||{});if(o.logs&&typeof o.logs==='object')S.logs=o.logs;if(o.tpl)S.tpl=Object.assign({},TPL0,o.tpl);save();toast('Yedek yüklendi',()=>{S=JSON.parse(old)});renderAll()}catch(e){toast('Yedek okunamadı')}}
 $('b-load').onclick=()=>load($('b-text').value);

@@ -1,9 +1,9 @@
-# Özel Günler
+# Dayly
 
 Doğum günleri, yıldönümleri, regl döngüsü tahmini, dini bayramlar, kandiller ve resmi tatilleri tek takvimde takip eden kişisel uygulama.
 
 - **Android uygulaması** (`app/`): WebView içinde çalışan arayüz, ana ekran widget'ı ve günlük hatırlatma bildirimleri.
-- **Web sürümü** (`web-ozel-gunler.html`): tarayıcıda tek dosya olarak açılır.
+- **Web sürümü** (`web-dayly.html`): tarayıcıda tek dosya olarak açılır.
 
 ## Gizlilik
 Bütün veriler yalnızca cihazda (WebView/tarayıcı localStorage ve SharedPreferences) tutulur, hiçbir sunucuya gönderilmez. Uygulama içinden JSON yedek alınabilir.

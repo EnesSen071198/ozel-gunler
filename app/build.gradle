@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.ozelgunler.app'
+    namespace 'com.enessen.dayly'
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.enessen.ozelgunler'
+        applicationId 'com.enessen.dayly'
         minSdk 24
         targetSdk 36
         versionCode 2

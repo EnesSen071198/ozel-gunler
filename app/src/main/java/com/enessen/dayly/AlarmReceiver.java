@@ -1,4 +1,4 @@
-package com.ozelgunler.app;
+package com.enessen.dayly;
 
 import android.app.AlarmManager;
 import android.app.Notification;
@@ -16,8 +16,8 @@ import java.util.List;
 
 /** Her sabah hatırlatma bildirimi, her gece yarısı widget yenileme. */
 public class AlarmReceiver extends BroadcastReceiver {
-    static final String ACT_MORNING = "com.ozelgunler.app.MORNING";
-    static final String ACT_MIDNIGHT = "com.ozelgunler.app.MIDNIGHT";
+    static final String ACT_MORNING = "com.enessen.dayly.MORNING";
+    static final String ACT_MIDNIGHT = "com.enessen.dayly.MIDNIGHT";
     static final String CHANNEL = "hatirlatmalar";
 
     @Override
@@ -94,7 +94,7 @@ public class AlarmReceiver extends BroadcastReceiver {
              .setAutoCancel(true)
              .setVisibility(Notification.VISIBILITY_PRIVATE);
             Notification.Builder pub = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(ctx, CHANNEL) : new Notification.Builder(ctx);
-            pub.setSmallIcon(R.drawable.ic_notif).setContentTitle("Özel Günler").setContentText("Bir hatırlatman var");
+            pub.setSmallIcon(R.drawable.ic_notif).setContentTitle("Dayly").setContentText("Bir hatırlatman var");
             b.setPublicVersion(pub.build());
             nm.notify(id++, b.build());
         }
