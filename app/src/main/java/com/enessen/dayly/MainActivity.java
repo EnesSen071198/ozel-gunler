@@ -74,7 +74,7 @@ public class MainActivity extends Activity {
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.setType("*/*");
-                try { startActivityForResult(Intent.createChooser(i, "Yedek dosyası seç"), REQ_FILE); }
+                try { startActivityForResult(Intent.createChooser(i, getString(R.string.pick_backup)), REQ_FILE); }
                 catch (Exception e) { fileCb = null; return false; }
                 return true;
             }
@@ -129,7 +129,7 @@ public class MainActivity extends Activity {
         public boolean copy(String text) {
             ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm == null) return false;
-            cm.setPrimaryClip(ClipData.newPlainText("Dayly yedeği", text));
+            cm.setPrimaryClip(ClipData.newPlainText(ctx.getString(R.string.backup_label), text));
             return true;
         }
 

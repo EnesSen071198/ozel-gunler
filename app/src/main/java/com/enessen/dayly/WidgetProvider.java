@@ -45,12 +45,12 @@ public class WidgetProvider extends AppWidgetProvider {
             v.setTextViewText(R.id.big, "–");
             v.setTextViewText(R.id.bigUnit, "");
             v.setTextViewText(R.id.nextTitle, all.isEmpty() && Store.prefs(ctx).getString("items", null) == null
-                    ? "Uygulamayı bir kez aç" : "Yaklaşan gün yok");
+                    ? ctx.getString(R.string.widget_open) : ctx.getString(R.string.widget_empty));
             v.setTextViewText(R.id.nextDate, "");
         } else {
             Store.Item f = items.get(0);
-            if (f.day == 0) { v.setTextViewText(R.id.big, "★"); v.setTextViewText(R.id.bigUnit, "bugün"); }
-            else { v.setTextViewText(R.id.big, String.valueOf(f.day)); v.setTextViewText(R.id.bigUnit, "gün"); }
+            if (f.day == 0) { v.setTextViewText(R.id.big, "★"); v.setTextViewText(R.id.bigUnit, ctx.getString(R.string.widget_today)); }
+            else { v.setTextViewText(R.id.big, String.valueOf(f.day)); v.setTextViewText(R.id.bigUnit, ctx.getString(R.string.widget_days)); }
             v.setTextViewText(R.id.nextTitle, f.title);
             v.setTextViewText(R.id.nextDate, Store.dateText(f.date));
         }
@@ -60,7 +60,7 @@ public class WidgetProvider extends AppWidgetProvider {
                 v.setViewVisibility(ROW[i], View.VISIBLE);
                 v.setTextColor(DOT[i], Store.color(it.cat));
                 v.setTextViewText(TITLE[i], it.title);
-                v.setTextViewText(DAYS[i], Store.daysText(it.day));
+                v.setTextViewText(DAYS[i], Store.daysText(ctx, it.day));
             } else {
                 v.setViewVisibility(ROW[i], View.GONE);
             }

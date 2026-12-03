@@ -70,8 +70,8 @@ public class AlarmReceiver extends BroadcastReceiver {
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel ch = new NotificationChannel(CHANNEL, "Hatırlatmalar", NotificationManager.IMPORTANCE_DEFAULT);
-            ch.setDescription("Yaklaşan özel gün hatırlatmaları");
+            NotificationChannel ch = new NotificationChannel(CHANNEL, ctx.getString(R.string.notif_channel), NotificationManager.IMPORTANCE_DEFAULT);
+            ch.setDescription(ctx.getString(R.string.notif_channel_desc));
             nm.createNotificationChannel(ch);
         }
         List<Store.Item> due = new ArrayList<Store.Item>();
@@ -84,7 +84,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         PendingIntent pi = PendingIntent.getActivity(ctx, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         int id = 100;
         for (Store.Item it : due) {
-            String when = it.day == 0 ? "Bugün" : it.day == 1 ? "Yarın" : it.day + " gün sonra";
+            String when = Store.whenText(ctx, it.day);
             Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(ctx, CHANNEL) : new Notification.Builder(ctx);
             b.setSmallIcon(R.drawable.ic_notif)
              .setColor(Store.color(it.cat))
@@ -94,7 +94,7 @@ public class AlarmReceiver extends BroadcastReceiver {
              .setAutoCancel(true)
              .setVisibility(Notification.VISIBILITY_PRIVATE);
             Notification.Builder pub = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(ctx, CHANNEL) : new Notification.Builder(ctx);
-            pub.setSmallIcon(R.drawable.ic_notif).setContentTitle("Dayly").setContentText("Bir hatırlatman var");
+            pub.setSmallIcon(R.drawable.ic_notif).setContentTitle("Dayly").setContentText(ctx.getString(R.string.notif_public));
             b.setPublicVersion(pub.build());
             nm.notify(id++, b.build());
         }

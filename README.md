@@ -1,5 +1,7 @@
 # Dayly
 
+Telefon diline göre Türkçe veya İngilizce açılır (Ayarlar’dan elle de seçilebilir).
+
 Doğum günleri, yıldönümleri, regl döngüsü tahmini, dini bayramlar, kandiller ve resmi tatilleri tek takvimde takip eden kişisel uygulama.
 
 - **Android uygulaması** (`app/`): WebView içinde çalışan arayüz, ana ekran widget'ı ve günlük hatırlatma bildirimleri.

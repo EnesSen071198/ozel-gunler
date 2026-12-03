@@ -56,7 +56,7 @@ Not: Döngü tahminleri ortalamaya dayalıdır, tıbbi tavsiye veya doğum kontr
 |---|---|---|
 | Uygulama simgesi | `ikon-512.png` | 512×512, 32-bit PNG |
 | Öne çıkan grafik | `tanitim-1024x500.png` | 1024×500, PNG/JPEG |
-| Telefon ekran görüntüleri | `ekran-1.png` … `ekran-7-widget.png` | 2–8 adet, 1080×1920 |
+| Telefon ekran görüntüleri | `ekran-1.png` … `ekran-7-widget.png` (İngilizce: `en/`) | 2–8 adet, 1080×1920 |
 
 Ekran görüntülerindeki kişiler ve kayıtlar örnek verilerdir.
 
@@ -69,8 +69,8 @@ Ekran görüntülerindeki kişiler ve kayıtlar örnek verilerdir.
 
 ---
 
-## İngilizce mağaza girişi (en-US) – uygulama İngilizce desteği alınca ekle
-Şu an uygulamanın arayüzü Türkçe. İngilizce girişi şimdi eklersen İngilizce bilen kullanıcılar Türkçe bir uygulamayla karşılaşır ve kötü puan verebilir. Arayüz çevirisi eklenince **Mağaza girişi → Çeviri ekle → English (United States)** ile gir.
+## İngilizce mağaza girişi (en-US)
+Uygulama telefon dili Türkçe değilse İngilizce açılır. **Mağaza girişi → Çevirileri yönet → Çeviri ekle → English (United States)** ile aşağıdaki metinleri ve `gorseller/en/` klasöründeki İngilizce ekran görüntülerini gir.
 
 **App name (30)**
 ```
@@ -87,7 +87,7 @@ Dayly brings birthdays, anniversaries, your period cycle, religious holidays and
 ALL YOUR SPECIAL DAYS IN ONE PLACE
 • Birthdays and anniversaries repeat every year, with age and year count calculated for you
 • Monthly reminders such as rent or bills
-• Ramadan and Eid al-Adha with their eves, holy nights and public holidays (Turkey)
+• Eid al-Fitr and Eid al-Adha, holy nights and Turkish public holidays (turn them on in Settings)
 • A tear-off calendar page shows how many days are left until the next special day
 
 REMINDERS AND WIDGET

@@ -7,13 +7,13 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
+import java.text.SimpleDateFormat;
 import java.util.TimeZone;
 
 /** Uygulamanın web tarafından gelen yaklaşan günler listesini tutar. */
 final class Store {
     static final String PREFS = "dayly";
-    static final String[] AY = {"Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"};
-    static final String[] GUN = {"Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"};
 
     static final class Item {
         String date, title, cat; int remind; boolean widget; long day;
@@ -62,10 +62,16 @@ final class Store {
         return out;
     }
 
-    static String daysText(long n) {
-        if (n == 0) return "Bugün";
-        if (n == 1) return "Yarın";
-        return n + " gün";
+    static String daysText(Context c, long n) {
+        if (n == 0) return c.getString(R.string.today);
+        if (n == 1) return c.getString(R.string.tomorrow);
+        return c.getString(R.string.days_short, (int) n);
+    }
+
+    static String whenText(Context c, long n) {
+        if (n == 0) return c.getString(R.string.today);
+        if (n == 1) return c.getString(R.string.tomorrow);
+        return c.getString(R.string.in_days, (int) n);
     }
 
     static String dateText(String d) {
@@ -73,7 +79,7 @@ final class Store {
         Calendar cal = Calendar.getInstance();
         cal.clear();
         cal.set(Integer.parseInt(p[0]), Integer.parseInt(p[1]) - 1, Integer.parseInt(p[2]));
-        return Integer.parseInt(p[2]) + " " + AY[Integer.parseInt(p[1]) - 1] + " " + GUN[cal.get(Calendar.DAY_OF_WEEK) - 1];
+        return new SimpleDateFormat("d MMMM EEEE", Locale.getDefault()).format(cal.getTime());
     }
 
     static int color(String cat) {

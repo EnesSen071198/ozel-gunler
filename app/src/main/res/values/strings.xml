@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Dayly</string>
-    <string name="widget_name">Dayly – yaklaşanlar</string>
+    <string name="widget_name">Dayly – coming up</string>
+    <string name="widget_next">Next special day</string>
+    <string name="widget_days">days</string>
+    <string name="widget_today">today</string>
+    <string name="widget_open">Open the app once</string>
+    <string name="widget_empty">Nothing coming up</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="days_short">%d days</string>
+    <string name="in_days">In %d days</string>
+    <string name="notif_channel">Reminders</string>
+    <string name="notif_channel_desc">Reminders for upcoming special days</string>
+    <string name="notif_public">You have a reminder</string>
+    <string name="pick_backup">Choose a backup file</string>
+    <string name="backup_label">Dayly backup</string>
 </resources>

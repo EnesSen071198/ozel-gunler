@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Dayly – yaklaşanlar</string>
+    <string name="widget_next">Sıradaki özel gün</string>
+    <string name="widget_days">gün</string>
+    <string name="widget_today">bugün</string>
+    <string name="widget_open">Uygulamayı bir kez aç</string>
+    <string name="widget_empty">Yaklaşan gün yok</string>
+    <string name="today">Bugün</string>
+    <string name="tomorrow">Yarın</string>
+    <string name="days_short">%d gün</string>
+    <string name="in_days">%d gün sonra</string>
+    <string name="notif_channel">Hatırlatmalar</string>
+    <string name="notif_channel_desc">Yaklaşan özel gün hatırlatmaları</string>
+    <string name="notif_public">Bir hatırlatman var</string>
+    <string name="pick_backup">Yedek dosyası seç</string>
+    <string name="backup_label">Dayly yedeği</string>
+</resources>

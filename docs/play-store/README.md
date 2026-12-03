@@ -9,7 +9,7 @@ Bu klasörde Play Console'a girmen gereken her şey var:
 | `gorseller/` | 512 ikon, 1024×500 öne çıkan grafik, 7 telefon ekran görüntüsü |
 | `../gizlilik.html` | Gizlilik politikası (Play'e bunun herkese açık linkini vereceksin) |
 
-**Yüklenecek paket:** `releases/Dayly-1.1.aab` (imzalı, sürüm kodu 2, hedef API 36)
+**Yüklenecek paket:** `releases/Dayly-1.2.aab` (imzalı, sürüm kodu 3, hedef API 36, Türkçe + İngilizce)
 **Paket adı:** `com.enessen.dayly` (Play'de yayımlandıktan sonra **asla değiştirilemez**)
 
 ---
@@ -55,8 +55,8 @@ Kasım 2023'ten sonra açılan kişisel hesaplar, uygulamayı herkese yayımlama
 2. **Test kullanıcıları:** e-posta listesi oluştur, en az 12–15 Gmail adresi ekle (fazlası iyi: biri çıkarsa 12'nin altına düşme).
 3. **Yeni sürüm oluştur:**
    - İlk seferde **Play Uygulama İmzalama** sorulur → *Google tarafından oluşturulan anahtarı kullan* (varsayılan) → devam.
-   - `Dayly-1.1.aab` dosyasını yükle.
-   - Sürüm adı: `1.1`, sürüm notu: “İlk sürüm”.
+   - `Dayly-1.2.aab` dosyasını yükle.
+   - Sürüm adı: `1.2`, sürüm notu: “İlk sürüm”.
 4. **İncelemeye gönder.** Onaylanınca “katılım bağlantısı”nı test kullanıcılarına gönder.
 5. Her test kullanıcısı bağlantıdan **teste katılmalı** ve uygulamayı Play'den kurmalı. 14 gün boyunca katılımda kalmalılar; ara ara açıp kullanmaları ve geri bildirim vermeleri başvuruyu güçlendirir.
 6. Bu sürede bir hata düzeltip yeni sürüm yükleyebilirsin (`versionCode` artırılarak). 14 günlük süre sıfırlanmaz.
