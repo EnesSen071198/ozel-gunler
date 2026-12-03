@@ -1,0 +1,9 @@
+# Derleme çıktıları
+build/
+*.apk
+*.dex
+# İmza anahtarı ve şifreler ASLA commit edilmez
+*.jks
+*.keystore
+keystore.properties
+local.properties
