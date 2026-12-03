@@ -5,4 +5,5 @@
     <color name="w_mute">#FF6F5A69</color>
     <color name="w_line">#FFEADFE6</color>
     <color name="w_red">#FFD7263D</color>
+    <color name="icon_bg">#FFD7263D</color>
 </resources>
