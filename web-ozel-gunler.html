@@ -1,8 +1,10 @@
 <title>Özel Günler</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Unbounded;font-weight:500 700;font-display:swap;src:url(fonts/unbounded-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:Unbounded;font-weight:500 700;font-display:swap;src:url(fonts/unbounded-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* VOICE everyday, personal
    IDEA a tear-off wall calendar leaf plus a pocket planner
    PICTURE the red calendar leaf of the next special day, and the month grid with coloured marks
@@ -14,6 +16,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+html,body{-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
 h1,h2,.disp{font-family:Unbounded,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 h1{font-size:clamp(30px,4vw,44px);font-weight:700}
@@ -105,9 +108,27 @@ details summary{cursor:pointer;font-weight:600}
 .toggles{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0}
 .toggles label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-weight:500;font-size:14px}
 .toggles input{width:18px;height:18px;min-height:0}
+.wa{display:inline-flex;align-items:center;gap:4px;font:600 12.5px Inter,sans-serif;color:#0b7a3e;background:color-mix(in srgb,#25d366 16%,var(--bg));border:1px solid color-mix(in srgb,#25d366 45%,transparent);border-radius:999px;padding:3px 9px;text-decoration:none;margin-top:4px;white-space:nowrap}
+:root[data-theme=dark] .wa{color:#5be39a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wa{color:#5be39a}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 14px Inter,sans-serif;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg.mood button{font-size:20px;padding:0 10px}
+.jrow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
+.jrow>span{font-size:13px;font-weight:600;color:var(--mute)}
+.chart{position:relative;height:190px;margin-top:10px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.bars .b{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
+.bars .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--c-dogum);border-radius:6px}
+.big{font-family:Unbounded,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.05}
+.gl div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.symc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px}
+.symc span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 @media(max-width:1080px){.main{grid-template-columns:minmax(0,260px) minmax(0,1fr)}.main .side{grid-column:1/-1}.list{max-height:none}}
 @media(max-width:760px){.main,.lower{grid-template-columns:minmax(0,1fr)}.leafcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.leafcol .remind{margin-top:0}}
-@media(max-width:520px){.leafcol{grid-template-columns:minmax(0,1fr)}.cell{padding:3px;border-radius:8px;min-height:40px}.cell .n{font-size:13px}.dots i{width:5px;height:5px}.form{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr);justify-items:center}.panel{padding:14px}}
+@media(max-width:520px){.calhead .disp{font-size:18px;white-space:nowrap}.jrow{grid-template-columns:minmax(0,1fr);gap:4px}.leafcol{grid-template-columns:minmax(0,1fr)}.cell{padding:3px;border-radius:8px;min-height:40px}.cell .n{font-size:13px}.dots i{width:5px;height:5px}.form{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr);justify-items:center}.panel{padding:14px}}
 @media(prefers-reduced-motion:no-preference){.leaf{animation:drop .5s ease-out}@keyframes drop{from{transform:translateY(-10px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}}
 </style>
 
@@ -116,7 +137,7 @@ details summary{cursor:pointer;font-weight:600}
     <div><h1>Özel Günler</h1><p id="todayTxt">Doğum günleri, yıldönümleri, döngü, bayramlar ve tatiller tek takvimde.</p></div>
     <div class="privacy">🔒 Tüm veriler yalnızca bu cihazda, tarayıcının hafızasında tutulur.</div>
   </div>
-  <div id="sampleBar" class="sample" hidden><span>Örnek kayıtlar gösteriliyor (Ayşe, Mehmet, örnek döngü). Kendi verini girmeden önce temizleyebilirsin.</span><button class="btn sm" id="clearSample">Örnekleri temizle</button></div>
+  <div id="sampleBar" class="sample" hidden><span>Örnek kayıtlar gösteriliyor (Ayşe, Mehmet, örnek döngü, günlük ve hediyeler). Kendi verini girmeden önce temizleyebilirsin.</span><button class="btn sm" id="clearSample">Örnekleri temizle</button></div>
 
   <div class="main">
     <div class="leafcol">
@@ -152,7 +173,10 @@ details summary{cursor:pointer;font-weight:600}
         <label>Tarih<input type="date" id="f-date" required></label>
         <label>Tekrar<select id="f-rep"><option value="yearly">Her yıl</option><option value="monthly">Her ay</option><option value="none">Tek seferlik</option></select></label>
         <label>Kaç gün önce hatırlat<input type="number" id="f-rem" min="0" max="60" value="7"></label>
-        <label class="full">Not (hediye fikri vb.)<textarea id="f-note" placeholder="Örn. Kitap sever, beden M"></textarea></label>
+        <label>Kişi adı (mesajda kullanılır)<input id="f-person" placeholder="Örn. Ayşe"></label>
+        <label>WhatsApp numarası (isteğe bağlı)<input id="f-phone" type="tel" inputmode="tel" placeholder="05xx xxx xx xx"></label>
+        <label class="full">Notlar ve gelecek yıl için hediye fikirleri<textarea id="f-note" placeholder="Örn. Kitap sever, beden M"></textarea></label>
+        <div class="full" id="f-gifts" hidden></div>
         <div class="row full"><button class="btn pri" type="submit" id="f-save">Kaydet</button><button class="btn" type="button" id="f-cancel" hidden>Vazgeç</button><button class="btn ghost" type="button" id="f-del" hidden>Sil</button></div>
       </form>
       <p class="note">Doğum günü ve yıldönümünde ilk tarihin yılını girersen yaş / kaçıncı yıl otomatik hesaplanır.</p>
@@ -174,9 +198,50 @@ details summary{cursor:pointer;font-weight:600}
     </div>
   </div>
 
+  <div class="lower">
+    <div class="panel">
+      <h2>Hediyeler ve bütçe</h2>
+      <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:12px">
+        <div><div class="big" id="g-total">0 ₺</div><div class="note" style="margin:2px 0 0" id="g-sub"></div></div>
+        <label style="width:110px">Yıl<select id="g-year"></select></label>
+      </div>
+      <div class="bars" id="g-bars"></div>
+      <details style="margin-top:12px"><summary>Hediye ekle</summary>
+        <form class="form" id="g-form" style="margin-top:10px" autocomplete="off">
+          <label class="full">Kime / hangi gün<select id="g-ev"></select></label>
+          <label class="full">Ne aldın<input id="g-what" required placeholder="Örn. Seramik atölyesi"></label>
+          <label>Tutar (₺)<input id="g-amt" type="number" min="0" step="1" inputmode="decimal" placeholder="750"></label>
+          <label>Tarih<input id="g-date" type="date"></label>
+          <div class="row full"><button class="btn pri" type="submit">Hediyeyi kaydet</button></div>
+        </form>
+      </details>
+      <div class="gl" id="g-list" style="margin-top:12px"></div>
+      <h3 style="font-size:14px;margin:16px 0 6px;color:var(--mute)">Yaklaşanlar için fikirler</h3>
+      <div class="gl" id="g-ideas"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Döngü günlüğü</h2>
+      <div class="jrow"><span>Tarih</span><input type="date" id="j-date"></div>
+      <div class="jrow"><span>Akış</span><div class="seg" id="j-flow"></div></div>
+      <div class="jrow"><span>Ağrı</span><div class="seg" id="j-pain"></div></div>
+      <div class="jrow"><span>Ruh hali</span><div class="seg mood" id="j-mood"></div></div>
+      <div class="jrow"><span>Belirtiler</span><div class="chips" id="j-sym" style="margin:0"></div></div>
+      <div class="jrow"><span>Not</span><input id="j-note" placeholder="İsteğe bağlı"></div>
+      <div class="row"><button class="btn pri" id="j-save">Kaydı kaydet</button><button class="btn ghost" id="j-del" hidden>Bu günü sil</button></div>
+      <div class="calhead" style="margin-top:18px;margin-bottom:0"><button class="btn sm" id="j-prev" aria-label="Önceki ay">‹</button><b id="j-mon"></b><button class="btn sm" id="j-next" aria-label="Sonraki ay">›</button></div>
+      <div class="chart" id="j-chart"></div>
+      <div class="symc" id="j-symc"></div>
+    </div>
+  </div>
+
   <div class="panel" style="margin-top:20px">
     <h2>Ayarlar ve yedek</h2>
     <div class="toggles" id="toggles"></div>
+    <details style="margin-top:10px"><summary>Tebrik mesajı şablonları</summary>
+      <p class="note">Kullanılabilecek alanlar: {isim}, {yas}, {yil}, {gun}. Listede ve takvimde görünen “WhatsApp” düğmesi bu metni hazır açar.</p>
+      <div class="form" id="tpl" style="margin-top:10px"></div>
+    </details>
     <details style="margin-top:10px"><summary>Yedekle / geri yükle</summary>
       <p class="note">Veriler tarayıcıda durduğu için tarayıcı verisi silinirse kaybolur. Ara sıra yedek al.</p>
       <div class="row" style="margin:10px 0"><button class="btn" id="b-copy">Yedeği kopyala</button><label class="btn" style="flex-direction:row;align-items:center;color:var(--ink)">Dosyadan yükle<input type="file" id="b-file" accept=".json,.txt,application/json" hidden></label><button class="btn" id="b-load">Metinden yükle</button></div>
@@ -212,17 +277,20 @@ const LS='ozelgunler.v1';
 function sample(){
   const y=TODAY.getFullYear();
   const ev=[
-    {id:uid(),title:'Ayşe’nin doğum günü',cat:'dogum',date:key(addD(TODAY,9)).replace(/^\d{4}/,'1994'),rep:'yearly',rem:7,note:'Seramik atölyesi hediye çeki',sample:1},
-    {id:uid(),title:'Mehmet’in doğum günü',cat:'dogum',date:key(addD(TODAY,38)).replace(/^\d{4}/,'1989'),rep:'yearly',rem:5,note:'',sample:1},
-    {id:uid(),title:'Evlilik yıldönümü',cat:'yil',date:key(addD(TODAY,64)).replace(/^\d{4}/,'2021'),rep:'yearly',rem:10,note:'Restoran rezervasyonu',sample:1},
+    {id:uid(),title:'Ayşe’nin doğum günü',cat:'dogum',date:key(addD(TODAY,9)).replace(/^\d{4}/,'1994'),rep:'yearly',rem:7,note:'Seramik atölyesi hediye çeki',person:'Ayşe',gifts:[{id:uid(),y:y-1,date:(y-1)+key(addD(TODAY,9)).slice(4),what:'Kitap seti',amt:640}],sample:1},
+    {id:uid(),title:'Mehmet’in doğum günü',cat:'dogum',date:key(addD(TODAY,38)).replace(/^\d{4}/,'1989'),rep:'yearly',rem:5,note:'Kahve meraklısı',person:'Mehmet',gifts:[{id:uid(),y:y,date:key(addD(TODAY,-300)),what:'Moka pot',amt:1150}],sample:1},
+    {id:uid(),title:'Evlilik yıldönümü',cat:'yil',date:key(addD(TODAY,64)).replace(/^\d{4}/,'2021'),rep:'yearly',rem:10,note:'Restoran rezervasyonu',person:'Canım',gifts:[{id:uid(),y:y,date:key(addD(TODAY,-300)),what:'Akşam yemeği',amt:2400}],sample:1},
     {id:uid(),title:'Kira ödemesi',cat:'diger',date:key(addD(TODAY,4)),rep:'monthly',rem:2,note:'',sample:1}];
   const cyc=[{id:uid(),start:key(addD(TODAY,-73)),len:5,sample:1},{id:uid(),start:key(addD(TODAY,-44)),len:5,sample:1},{id:uid(),start:key(addD(TODAY,-15)),len:6,sample:1}];
-  return {events:ev,cycles:cyc,show:{dini:1,resmi:1,kandil:1,ozel:1,regl:1,fert:1},hide:{}};
+  const lg={};[[-15,3,2,4,['kramp','yorgunluk']],[-14,3,3,3,['kramp','bel']],[-13,2,1,3,['siskinlik']],[-12,1,1,2,[]],[-11,1,0,1,[]],[-5,0,0,1,[]],[-2,0,1,2,['bas']]].forEach(([d,f,p,m,sy])=>lg[key(addD(TODAY,d))]={flow:f,pain:p,mood:m,sym:sy,sample:1});
+  return {logs:lg,events:ev,cycles:cyc,show:{dini:1,resmi:1,kandil:1,ozel:1,regl:1,fert:1},hide:{}};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}
 if(!S||!S.events)S=sample();
-S.show=Object.assign({dini:1,resmi:1,kandil:1,ozel:1,regl:1,fert:1},S.show||{});S.hide=S.hide||{};
+S.show=Object.assign({dini:1,resmi:1,kandil:1,ozel:1,regl:1,fert:1,wregl:0},S.show||{});S.hide=S.hide||{};S.logs=S.logs||{};
+const TPL0={dogum:'İyi ki doğdun {isim}! 🎂 Yeni yaşın sağlık, mutluluk ve huzur getirsin.',yil:'Nice mutlu yıllara {isim}! {yil}. yılımız kutlu olsun ❤️',ramazan:'Ramazan Bayramın mübarek olsun {isim}. Sevdiklerinle sağlıklı ve huzurlu bir bayram geçirmeni dilerim.',kurban:'Kurban Bayramın mübarek olsun {isim}. Sevdiklerinle güzel bir bayram geçirmen dileğiyle.',kandil:'{gun} mübarek olsun {isim}. Dualarımız kabul olsun.',yilbasi:'Mutlu yıllar {isim}! Yeni yıl sana sağlık ve mutluluk getirsin 🎉',genel:'{gun} kutlu olsun {isim}!'};
+S.tpl=Object.assign({},TPL0,S.tpl||{});
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 
 /* ---------- holidays ---------- */
@@ -328,13 +396,19 @@ function renderCal(){
 }
 function renderDay(){
   const L=occ(sel,sel).filter(o=>filt[o.cat]);const m=dayMarks()[key(sel)];
-  $('dayinfo').innerHTML='<div class="t"><span>'+fmt(sel)+', '+GUN[sel.getDay()]+'</span><button class="btn sm" id="addHere">Bu güne ekle</button></div>'+(L.length?L.map(itemHTML).join(''):'')+(m&&!L.some(o=>o.cat==='regl')?'<p class="note" style="margin:4px 0">'+(m==='per'?'Regl günü':m==='fert'?'Tahmini doğurgan dönem':'Tahmini regl günü')+'</p>':'')+(!L.length&&!m?'<p class="note" style="margin:0">Bu gün için kayıt yok.</p>':'');
+  $('dayinfo').innerHTML='<div class="t"><span>'+fmt(sel)+', '+GUN[sel.getDay()]+'</span><button class="btn sm" id="addHere">Bu güne ekle</button></div>'+(L.length?L.map(itemHTML).join(''):'')+(m&&!L.some(o=>o.cat==='regl')?'<p class="note" style="margin:4px 0">'+(m==='per'?'Regl günü':m==='fert'?'Tahmini doğurgan dönem':'Tahmini regl günü')+'</p>':'')+(!L.length&&!m?'<p class="note" style="margin:0">Bu gün için kayıt yok.</p>':'')+(S.logs[key(sel)]&&S.show.regl?(()=>{const l=S.logs[key(sel)];return '<p class="note" style="margin:6px 0 0">Günlük: '+[l.flow?'akış '+FLOW[l.flow].toLowerCase():'',l.pain?'ağrı '+PAIN[l.pain].toLowerCase():'',l.mood!=null?MOOD[l.mood]:'',(l.sym||[]).map(s=>SYM[s]).join(', ')].filter(Boolean).map(esc).join(' · ')+'</p>'})():'');
   $('addHere').onclick=()=>{startNew(key(sel))};
 }
+function tplFor(o){const t=o.title||'';if(o.cat==='dogum')return 'dogum';if(o.cat==='yil')return 'yil';if(/Ramazan Bayramı/.test(t))return 'ramazan';if(/Kurban Bayramı/.test(t))return 'kurban';if(o.cat==='kandil'&&/Kandili|Kadir/.test(t))return 'kandil';if(/Yılbaşı/.test(t))return 'yilbasi';if(o.cat==='ozel'||o.cat==='dini'||o.cat==='resmi')return 'genel';return null}
+function waLink(o){if(o.cat==='regl'||o.fert||o.half)return '';const k=tplFor(o);if(!k)return '';const ev=o.ev||{};
+  const gun=(o.title||'').replace(/ \(tahmini\)/,'').replace(/ \d\. gün/,'');
+  const txt=(S.tpl[k]||'').replace(/\{isim\}/g,ev.person||'').replace(/\{yas\}/g,o.n||'').replace(/\{yil\}/g,o.n||'').replace(/\{gun\}/g,gun).replace(/ +([!.,])/g,'$1').replace(/  +/g,' ').trim();
+  let ph=(ev.phone||'').replace(/\D/g,'');if(ph.startsWith('0'))ph='90'+ph.slice(1);else if(ph.length===10)ph='90'+ph;
+  return '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent(txt)+'">WhatsApp ile tebrik et</a>'}
 function itemHTML(o){
   const n=diff(TODAY,o.date);const hot=o.ev&&n<=(+o.ev.rem||0)&&n>=0;
   const sub=fmtS(o.date)+' '+GUN[o.date.getDay()]+(o.off?' · tatil':o.half?' · yarım gün':'')+(o.ev&&o.ev.note?' · '+esc(o.ev.note):'')+(o.ev&&o.ev.rep==='monthly'?' · her ay':'');
-  return '<div class="item'+(hot?' hot':'')+'" '+(o.ev?'data-id="'+o.ev.id+'"':'data-k="'+key(o.date)+'"')+'><span class="bar" style="background:var(--c-'+o.cat+')"></span><div><div class="ti">'+esc(label(o))+'</div><div class="sub">'+sub+'</div></div><div class="dl">'+(n<0?'':dleft(n))+(n<0?'<small>geçti</small>':'')+'</div></div>';
+  return '<div class="item'+(hot?' hot':'')+'" '+(o.ev?'data-id="'+o.ev.id+'"':'data-k="'+key(o.date)+'"')+'><span class="bar" style="background:var(--c-'+o.cat+')"></span><div><div class="ti">'+esc(label(o))+'</div><div class="sub">'+sub+'</div>'+waLink(o)+'</div><div class="dl">'+(n<0?'':dleft(n))+(n<0?'<small>geçti</small>':'')+'</div></div>';
 }
 function renderList(){
   $('chips').innerHTML=Object.keys(CATS).map(c=>'<button class="chip" data-c="'+c+'" aria-pressed="'+(!!filt[c])+'"><i style="background:var(--c-'+c+')"></i>'+CATS[c]+'</button>').join('');
@@ -360,16 +434,23 @@ function renderCycle(){
 }
 function renderToggles(){
   const T=[['dini','Dini bayramlar'],['resmi','Resmi tatiller'],['kandil','Kandiller ve dini günler'],['ozel','Anneler Günü, Sevgililer Günü vb.'],['regl','Regl takibini göster'],['fert','Doğurgan dönemi göster']];
-  $('toggles').innerHTML=T.map(([k,t])=>'<label><input type="checkbox" data-t="'+k+'"'+(S.show[k]?' checked':'')+'>'+t+'</label>').join('');
+  if(window.AndroidBridge)T.push(['wregl','Widget’ta regl tahminini göster']);
+  $('toggles').innerHTML=T.map(([k,t])=>'<label><input type="checkbox" data-t="'+k+'"'+(S.show[k]?' checked':'')+'>'+t+'</label>').join('')+(window.AndroidBridge?'<label>Bildirim saati <select id="nh" style="width:auto;min-height:34px;padding:4px 8px">'+[7,8,9,10,12,18,20].map(h=>'<option value="'+h+'"'+(AndroidBridge.getNotifHour()==h?' selected':'')+'>'+pad(h)+':00</option>').join('')+'</select></label>':'');
+  if($('nh'))$('nh').onchange=e=>{AndroidBridge.setNotifHour(+e.target.value);toast('Bildirimler her gün '+pad(+e.target.value)+':00’da')};
 }
-function renderAll(){$('sampleBar').hidden=!(S.events.some(e=>e.sample)||S.cycles.some(c=>c.sample));renderLeaf();renderCal();renderList();renderCycle();renderToggles()}
+function syncNative(){if(!window.AndroidBridge)return;try{
+  const L=occ(TODAY,addD(TODAY,400)).filter(o=>!o.fert&&!(o.cat==='resmi'&&o.half)&&!(o.auto&&o.cat==='dini'&&/[234]\. gün/.test(o.title)));
+  const items=L.map(o=>({d:key(o.date),t:label(o),c:o.cat,r:o.ev?(+o.ev.rem||0):o.pred?2:o.cat==='dini'?(o.half?-1:1):o.cat==='resmi'?1:o.cat==='kandil'?0:o.cat==='ozel'?3:-1,w:(o.cat==='regl'&&!S.show.wregl)?0:1}));
+  AndroidBridge.sync(JSON.stringify(items.slice(0,300)))}catch(e){}}
+window.__ogRefresh=()=>{const n=new Date();if(n.getDate()!==TODAY.getDate()||n.getMonth()!==TODAY.getMonth())location.reload();else syncNative()};
+function renderAll(){$('sampleBar').hidden=!(S.events.some(e=>e.sample)||S.cycles.some(c=>c.sample)||Object.values(S.logs).some(l=>l.sample));renderLeaf();renderCal();renderList();renderCycle();renderToggles();renderGifts();renderJournal();renderTpl();syncNative()}
 
 /* ---------- form ---------- */
 $('f-cat').innerHTML=USER_CATS.map(c=>'<option value="'+c+'">'+CATS[c]+'</option>').join('');
-function startNew(k){edit=null;$('form').reset();$('f-date').value=k||key(TODAY);$('f-rem').value=7;$('formTitle').textContent='Yeni özel gün ekle';$('f-cancel').hidden=$('f-del').hidden=true;$('f-title').focus();$('formPanel').scrollIntoView({behavior:'smooth',block:'center'})}
-function startEdit(id){const e=S.events.find(x=>x.id===id);if(!e)return;edit=id;$('f-title').value=e.title;$('f-cat').value=e.cat;$('f-date').value=e.date;$('f-rep').value=e.rep;$('f-rem').value=e.rem;$('f-note').value=e.note||'';$('formTitle').textContent='Düzenle';$('f-cancel').hidden=$('f-del').hidden=false;$('formPanel').scrollIntoView({behavior:'smooth',block:'center'})}
+function startNew(k){edit=null;$('form').reset();$('f-gifts').hidden=true;$('f-date').value=k||key(TODAY);$('f-rem').value=7;$('formTitle').textContent='Yeni özel gün ekle';$('f-cancel').hidden=$('f-del').hidden=true;$('f-title').focus();$('formPanel').scrollIntoView({behavior:'smooth',block:'center'})}
+function startEdit(id){const e=S.events.find(x=>x.id===id);if(!e)return;edit=id;$('f-title').value=e.title;$('f-cat').value=e.cat;$('f-date').value=e.date;$('f-rep').value=e.rep;$('f-rem').value=e.rem;$('f-note').value=e.note||'';$('f-person').value=e.person||'';$('f-phone').value=e.phone||'';renderFormGifts(e);$('formTitle').textContent='Düzenle';$('f-cancel').hidden=$('f-del').hidden=false;$('formPanel').scrollIntoView({behavior:'smooth',block:'center'})}
 $('f-cat').onchange=()=>{const c=$('f-cat').value;if(!edit)$('f-rep').value=c==='diger'?'none':'yearly'};
-$('form').addEventListener('submit',ev=>{ev.preventDefault();const o={title:$('f-title').value.trim(),cat:$('f-cat').value,date:$('f-date').value,rep:$('f-rep').value,rem:Math.max(0,+$('f-rem').value||0),note:$('f-note').value.trim()};if(!o.title||!o.date)return;
+$('form').addEventListener('submit',ev=>{ev.preventDefault();const o={title:$('f-title').value.trim(),cat:$('f-cat').value,date:$('f-date').value,rep:$('f-rep').value,rem:Math.max(0,+$('f-rem').value||0),note:$('f-note').value.trim(),person:$('f-person').value.trim(),phone:$('f-phone').value.trim()};if(!o.title||!o.date)return;
   if(edit){Object.assign(S.events.find(x=>x.id===edit),o,{sample:0})}else S.events.push(Object.assign({id:uid()},o));
   save();toast(edit?'Güncellendi':'Eklendi');sel=parse(o.date);view=mk(sel.getFullYear(),sel.getMonth(),1);startNew();window.scrollTo({top:0,behavior:'smooth'});renderAll()});
 $('f-cancel').onclick=()=>startNew();
@@ -385,16 +466,98 @@ $('cal').onclick=e=>{const c=e.target.closest('.cell');if(!c)return;sel=parse(c.
 $('prev').onclick=()=>{view=mk(view.getFullYear(),view.getMonth()-1,1);renderCal()};
 $('next').onclick=()=>{view=mk(view.getFullYear(),view.getMonth()+1,1);renderCal()};
 $('todayBtn').onclick=()=>{view=mk(TODAY.getFullYear(),TODAY.getMonth(),1);sel=TODAY;renderCal()};
-const onItem=e=>{const it=e.target.closest('.item');if(!it)return;if(it.dataset.id)startEdit(it.dataset.id);else{sel=parse(it.dataset.k);view=mk(sel.getFullYear(),sel.getMonth(),1);renderCal();$('cal').scrollIntoView({behavior:'smooth',block:'center'})}};
+const onItem=e=>{if(e.target.closest('.wa'))return;const it=e.target.closest('.item');if(!it)return;if(it.dataset.id)startEdit(it.dataset.id);else{sel=parse(it.dataset.k);view=mk(sel.getFullYear(),sel.getMonth(),1);renderCal();$('cal').scrollIntoView({behavior:'smooth',block:'center'})}};
 $('list').onclick=onItem;$('dayinfo').addEventListener('click',onItem);
 $('chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.c;filt[k]=!filt[k];S.hide[k]=filt[k]?0:1;save();renderAll()};
-$('toggles').onchange=e=>{const k=e.target.dataset.t;if(!k)return;S.show[k]=e.target.checked?1:0;save();renderAll()};
-$('clearSample').onclick=()=>{const ev=S.events,cy=S.cycles;S.events=ev.filter(e=>!e.sample);S.cycles=cy.filter(c=>!c.sample);save();toast('Örnekler temizlendi',()=>{S.events=ev;S.cycles=cy});renderAll()};
+$('toggles').onchange=e=>{const k=e.target.dataset.t;if(!k)return;if(!k)return;S.show[k]=e.target.checked?1:0;save();renderAll()};
+$('clearSample').onclick=()=>{const ev=S.events,cy=S.cycles;S.events=ev.filter(e=>!e.sample);S.cycles=cy.filter(c=>!c.sample);const lg=S.logs;S.logs=Object.fromEntries(Object.entries(lg).filter(([k,v])=>!v.sample));save();toast('Örnekler temizlendi',()=>{S.events=ev;S.cycles=cy;S.logs=lg});renderAll()};
+
+
+/* ---------- gifts ---------- */
+const TL=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';
+let gYear=TODAY.getFullYear();
+function allGifts(){const L=[];S.events.forEach(e=>(e.gifts||[]).forEach(g=>L.push(Object.assign({ev:e},g))));return L.sort((a,b)=>(b.date||'')<(a.date||'')?-1:1)}
+function renderFormGifts(e){const G=(e.gifts||[]);$('f-gifts').hidden=false;
+  $('f-gifts').innerHTML='<div style="font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px">Hediye geçmişi</div>'+(G.length?'<div class="gl">'+G.map(g=>'<div><span>'+esc(g.y)+' · '+esc(g.what)+'</span><b style="white-space:nowrap">'+(g.amt?TL(g.amt):'')+'</b></div>').join('')+'</div>':'<p class="note" style="margin:0">Henüz hediye kaydı yok. “Hediyeler ve bütçe” bölümünden ekleyebilirsin.</p>')}
+function renderGifts(){
+  const all=allGifts();const years=[...new Set([TODAY.getFullYear(),...all.map(g=>+g.y)])].sort((a,b)=>b-a);
+  $('g-year').innerHTML=years.map(y=>'<option'+(y===gYear?' selected':'')+'>'+y+'</option>').join('');
+  const Y=all.filter(g=>+g.y===gYear);const tot=Y.reduce((a,g)=>a+(+g.amt||0),0);
+  $('g-total').textContent=TL(tot);$('g-sub').textContent=gYear+' yılında '+Y.length+' hediye';
+  const per={};Y.forEach(g=>{const k=g.ev.person||g.ev.title;per[k]=(per[k]||0)+(+g.amt||0)});
+  const P=Object.entries(per).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...P.map(p=>p[1]));
+  $('g-bars').innerHTML=P.length?P.map(([k,v])=>'<div class="b"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(k)+'</span><span class="t"><i style="width:'+(v/mx*100).toFixed(1)+'%"></i></span><b style="white-space:nowrap">'+TL(v)+'</b></div>').join(''):'<p class="note" style="margin:0">Bu yıl için hediye kaydı yok.</p>';
+  $('g-list').innerHTML=Y.map(g=>'<div><span>'+esc(g.ev.person||g.ev.title)+' · '+esc(g.what)+'</span><span class="row" style="gap:6px;flex-wrap:nowrap"><b style="white-space:nowrap">'+(g.amt?TL(g.amt):'')+'</b><button class="btn sm ghost" data-gdel="'+g.ev.id+'|'+g.id+'">Sil</button></span></div>').join('');
+  const evs=S.events.filter(e=>e.cat==='dogum'||e.cat==='yil'||e.cat==='ozel');
+  $('g-ev').innerHTML=evs.map(e=>'<option value="'+e.id+'">'+esc(e.person?e.person+' – '+e.title:e.title)+'</option>').join('')||'<option value="">Önce bir doğum günü ekle</option>';
+  if(!$('g-date').value)$('g-date').value=key(TODAY);
+  const up=occ(TODAY,addD(TODAY,90)).filter(o=>o.ev&&(o.ev.note||(o.ev.gifts||[]).length)&&o.ev.rep!=='monthly');
+  $('g-ideas').innerHTML=up.length?up.map(o=>{const last=(o.ev.gifts||[]).slice(-1)[0];return '<div><span><b>'+esc(label(o))+'</b> · '+dleft(diff(TODAY,o.date))+'<br><span style="color:var(--mute)">'+esc(o.ev.note||'')+(last?(o.ev.note?' · ':'')+'Geçen: '+esc(last.what):'')+'</span></span></div>'}).join(''):'<p class="note" style="margin:0">Önümüzdeki 90 günde notu olan gün yok.</p>';
+}
+$('g-year').onchange=e=>{gYear=+e.target.value;renderGifts()};
+$('g-form').addEventListener('submit',ev=>{ev.preventDefault();const e=S.events.find(x=>x.id===$('g-ev').value);if(!e){toast('Önce bir doğum günü veya yıldönümü ekle');return}
+  const d=$('g-date').value||key(TODAY);(e.gifts=e.gifts||[]).push({id:uid(),y:+d.slice(0,4),date:d,what:$('g-what').value.trim(),amt:Math.max(0,+$('g-amt').value||0)});
+  e.sample=0;save();$('g-what').value='';$('g-amt').value='';gYear=+d.slice(0,4);toast('Hediye kaydedildi');renderAll()});
+$('g-list').onclick=ev=>{const b=ev.target.closest('[data-gdel]');if(!b)return;const [eid,gid]=b.dataset.gdel.split('|');const e=S.events.find(x=>x.id===eid);if(!e)return;const i=e.gifts.findIndex(g=>g.id===gid);const [r]=e.gifts.splice(i,1);save();toast('Hediye silindi',()=>{e.gifts.splice(i,0,r)});renderAll()};
+
+/* ---------- journal ---------- */
+const FLOW=['Yok','Az','Orta','Yoğun'],PAIN=['Yok','Hafif','Orta','Şiddetli'],MOOD=['😣','😔','😐','🙂','😊'],MOODT=['Çok kötü','Kötü','Normal','İyi','Çok iyi'];
+const SYM={kramp:'Kramp',bas:'Baş ağrısı',bel:'Bel ağrısı',siskinlik:'Şişkinlik',yorgunluk:'Yorgunluk',gogus:'Göğüs hassasiyeti',sivilce:'Sivilce',bulanti:'Bulantı',istah:'İştah artışı',uykusuzluk:'Uykusuzluk'};
+let J={flow:null,pain:null,mood:null,sym:[]},jMon=(()=>{const k=S.cycles.map(c=>c.start).filter(k=>k<=key(TODAY)).sort().pop()||Object.keys(S.logs).filter(k=>k<=key(TODAY)).sort().pop();const d=k?parse(k):TODAY;return mk(d.getFullYear(),d.getMonth(),1)})();
+$('j-date').value=key(TODAY);
+function loadJ(){const l=S.logs[$('j-date').value];J=l?{flow:l.flow,pain:l.pain,mood:l.mood,sym:[...(l.sym||[])]}:{flow:null,pain:null,mood:null,sym:[]};$('j-note').value=l&&l.note||'';$('j-del').hidden=!l;drawJ()}
+function drawJ(){
+  $('j-flow').innerHTML=FLOW.map((t,i)=>'<button data-v="'+i+'" aria-pressed="'+(J.flow===i)+'">'+t+'</button>').join('');
+  $('j-pain').innerHTML=PAIN.map((t,i)=>'<button data-v="'+i+'" aria-pressed="'+(J.pain===i)+'">'+t+'</button>').join('');
+  $('j-mood').innerHTML=MOOD.map((t,i)=>'<button data-v="'+i+'" title="'+MOODT[i]+'" aria-label="'+MOODT[i]+'" aria-pressed="'+(J.mood===i)+'">'+t+'</button>').join('');
+  $('j-sym').innerHTML=Object.keys(SYM).map(k=>'<button class="chip" data-s="'+k+'" aria-pressed="'+J.sym.includes(k)+'" style="'+(J.sym.includes(k)?'':'opacity:.6;text-decoration:none')+'">'+SYM[k]+'</button>').join('');
+}
+$('j-flow').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;J.flow=J.flow===v?null:v;drawJ()};
+$('j-pain').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;J.pain=J.pain===v?null:v;drawJ()};
+$('j-mood').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;J.mood=J.mood===v?null:v;drawJ()};
+$('j-sym').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;J.sym=J.sym.includes(k)?J.sym.filter(x=>x!==k):[...J.sym,k];drawJ()};
+$('j-date').onchange=loadJ;
+$('j-save').onclick=()=>{const d=$('j-date').value;if(!d)return;S.logs[d]={flow:J.flow,pain:J.pain,mood:J.mood,sym:J.sym,note:$('j-note').value.trim()};save();jMon=mk(+d.slice(0,4),+d.slice(5,7)-1,1);toast('Günlük kaydedildi');$('j-del').hidden=false;renderAll()};
+$('j-del').onclick=()=>{const d=$('j-date').value;const old=S.logs[d];if(!old)return;delete S.logs[d];save();toast('Kayıt silindi',()=>{S.logs[d]=old});loadJ();renderAll()};
+$('j-prev').onclick=()=>{jMon=mk(jMon.getFullYear(),jMon.getMonth()-1,1);renderJournal()};
+$('j-next').onclick=()=>{jMon=mk(jMon.getFullYear(),jMon.getMonth()+1,1);renderJournal()};
+let jro;
+function renderJournal(){
+  $('j-mon').textContent=AY[jMon.getMonth()]+' '+jMon.getFullYear();
+  const N=new Date(jMon.getFullYear(),jMon.getMonth()+1,0).getDate();const marks=dayMarks();
+  const days=[...Array(N)].map((_,i)=>{const d=mk(jMon.getFullYear(),jMon.getMonth(),i+1);const k=key(d);return {d,k,l:S.logs[k],m:marks[k]}});
+  const box=$('j-chart');
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;const L=64,R=6,cw=(W-L-R)/N;
+    const rows=[['Akış',8,56],['Ağrı',72,56],['Ruh hali',136,30]];
+    let g='';rows.forEach(([t,y,h])=>{g+='<text x="0" y="'+(y+h/2+4)+'" font-size="12" fill="var(--mute)">'+t+'</text><line x1="'+L+'" x2="'+(W-R)+'" y1="'+(y+h)+'" y2="'+(y+h)+'" stroke="var(--line)"/>'});
+    days.forEach((o,i)=>{const x=L+i*cw;
+      if(o.m==='per')g+='<rect x="'+x+'" y="2" width="'+cw+'" height="166" fill="var(--c-regl)" opacity=".10"/>';
+      if(o.k===key(TODAY))g+='<rect x="'+x+'" y="2" width="'+cw+'" height="166" fill="none" stroke="var(--red)" stroke-width="1.5"/>';
+      const l=o.l;if(l){const bw=Math.max(3,cw*.62),bx=x+(cw-bw)/2;
+        if(l.flow)g+='<rect x="'+bx+'" y="'+(64-l.flow*16)+'" width="'+bw+'" height="'+(l.flow*16)+'" rx="2" fill="var(--c-regl)"/>';
+        if(l.pain)g+='<rect x="'+bx+'" y="'+(128-l.pain*16)+'" width="'+bw+'" height="'+(l.pain*16)+'" rx="2" fill="var(--c-kandil)"/>';
+        if(l.mood!=null)g+='<circle cx="'+(x+cw/2)+'" cy="'+(162-l.mood*6)+'" r="'+Math.min(5,cw/2.4)+'" fill="var(--c-yil)"/>'}
+      if((i+1)%(cw<14?5:cw<22?2:1)===0||i===0)g+='<text x="'+(x+cw/2)+'" y="186" font-size="11" text-anchor="middle" fill="var(--mute)">'+(i+1)+'</text>'});
+    box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Aylık döngü günlüğü grafiği">'+g+'</svg>'};
+  draw();if(!jro){jro=new ResizeObserver(()=>renderJournal());jro.observe(box)}
+  const cnt={};let n=0;days.forEach(o=>{if(o.l){n++;(o.l.sym||[]).forEach(s=>cnt[s]=(cnt[s]||0)+1)}});
+  const C=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  const pains=days.filter(o=>o.l&&o.l.pain).length;
+  $('j-symc').innerHTML=n?'<span><b>'+n+'</b> gün kayıt</span><span><b>'+pains+'</b> gün ağrı</span>'+C.map(([k,v])=>'<span>'+esc(SYM[k]||k)+' · <b>'+v+'</b></span>').join(''):'<span>Bu ay için kayıt yok</span>';
+}
+/* ---------- templates ---------- */
+const TPLN={dogum:'Doğum günü',yil:'Yıldönümü',ramazan:'Ramazan Bayramı',kurban:'Kurban Bayramı',kandil:'Kandil',yilbasi:'Yılbaşı',genel:'Diğer özel günler'};
+let tplDone=false;
+function renderTpl(){if(tplDone)return;tplDone=true;$('tpl').innerHTML=Object.keys(TPLN).map(k=>'<label class="full">'+TPLN[k]+'<textarea data-tpl="'+k+'">'+esc(S.tpl[k])+'</textarea></label>').join('')+'<div class="row full"><button class="btn sm" id="tplReset" type="button">Varsayılanlara dön</button></div>';
+  $('tpl').oninput=e=>{const k=e.target.dataset.tpl;if(!k)return;S.tpl[k]=e.target.value;save()};
+  $('tpl').onchange=()=>{renderList();renderCal()};
+  $('tplReset').onclick=()=>{S.tpl=Object.assign({},TPL0);save();tplDone=false;renderTpl();renderList();renderCal();toast('Şablonlar sıfırlandı')}}
+loadJ();
 
 /* ---------- backup ---------- */
-const dump=()=>JSON.stringify({app:'ozelgunler',v:1,at:key(TODAY),events:S.events,cycles:S.cycles,show:S.show});
-$('b-copy').onclick=async()=>{const t=dump();$('b-text').value=t;try{await navigator.clipboard.writeText(t);toast('Yedek panoya kopyalandı')}catch(e){$('b-text').select();toast('Metni seçip kendin kopyala')}};
-function load(t){try{const o=JSON.parse(t);if(!Array.isArray(o.events)||!Array.isArray(o.cycles))throw 0;const old=JSON.stringify(S);S.events=o.events.filter(e=>e&&e.title&&/^\d{4}-\d\d-\d\d$/.test(e.date));S.cycles=o.cycles.filter(c=>c&&/^\d{4}-\d\d-\d\d$/.test(c.start));S.show=Object.assign(S.show,o.show||{});save();toast('Yedek yüklendi',()=>{S=JSON.parse(old)});renderAll()}catch(e){toast('Yedek okunamadı')}}
+const dump=()=>JSON.stringify({app:'ozelgunler',v:1,at:key(TODAY),events:S.events,cycles:S.cycles,show:S.show,logs:S.logs,tpl:S.tpl});
+$('b-copy').onclick=async()=>{const t=dump();$('b-text').value=t;if(window.AndroidBridge){AndroidBridge.copy(t);toast('Yedek panoya kopyalandı. Bir nota yapıştırıp sakla.');return}try{await navigator.clipboard.writeText(t);toast('Yedek panoya kopyalandı')}catch(e){$('b-text').select();toast('Metni seçip kendin kopyala')}};
+function load(t){try{const o=JSON.parse(t);if(!Array.isArray(o.events)||!Array.isArray(o.cycles))throw 0;const old=JSON.stringify(S);S.events=o.events.filter(e=>e&&e.title&&/^\d{4}-\d\d-\d\d$/.test(e.date));S.cycles=o.cycles.filter(c=>c&&/^\d{4}-\d\d-\d\d$/.test(c.start));S.show=Object.assign(S.show,o.show||{});if(o.logs&&typeof o.logs==='object')S.logs=o.logs;if(o.tpl)S.tpl=Object.assign({},TPL0,o.tpl);save();toast('Yedek yüklendi',()=>{S=JSON.parse(old)});renderAll()}catch(e){toast('Yedek okunamadı')}}
 $('b-load').onclick=()=>load($('b-text').value);
 $('b-file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(load)};
 
@@ -405,3 +568,4 @@ $('toastUndo').onclick=()=>{if(undo){undo();save();renderAll()}$('toast').hidden
 renderAll();
 }
 </script>
+
