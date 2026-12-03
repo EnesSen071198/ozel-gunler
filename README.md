@@ -16,6 +16,6 @@ Bütün veriler yalnızca cihazda (WebView/tarayıcı localStorage ve SharedPref
 - Bildirim: her gün seçilen saatte (varsayılan 09:00)
 
 ## Derleme
-`build.sh` içindeki açıklamaya bak. Hazır APK'lar **Releases** bölümünde.
+`build.sh` içindeki açıklamaya bak. Hazır APK: [`releases/OzelGunler-1.0.apk`](releases/OzelGunler-1.0.apk) (dosyayı açıp **Download raw file** ile indir).
 
 > İmza anahtarı (`.jks`) bu depoda **yoktur** ve olmamalıdır. Kaybedilirse yeni sürümler eski uygulamanın üstüne kurulamaz.
